@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 
 const POPUP_DELAY_MS = 3000;
-const BOOKING_URL = "https://app.zennly.io/nuad-thai-spa/book";
+const BOOKING_URL = "https://zennly.io/providers/nuad-thai-spa";
 const PROMO_IMAGE = "/images/promo/dashain-hair-offer.webp";
 
 // Home-page-only promo popup for the Dashain hair offer.
