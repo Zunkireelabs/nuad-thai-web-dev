@@ -106,8 +106,6 @@ export default function PromoPopup() {
 
           <a
             href={BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
             className="block bg-[#C9A96E] py-3.5 text-center text-[13px] font-medium tracking-[0.15em] uppercase text-[#0A0A0A] transition-colors hover:bg-[#D4BA85]"
           >
             Book Now
