@@ -1,0 +1,3 @@
+# ZNLY-656: the box keeps a .env in the build context. Never send it to the image.
+.env
+.env*
