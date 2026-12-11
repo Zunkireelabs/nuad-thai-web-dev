@@ -14,6 +14,10 @@ ARG NEXT_PUBLIC_SUPABASE_ANON_KEY
 ENV NEXT_PUBLIC_SUPABASE_URL=$NEXT_PUBLIC_SUPABASE_URL
 ENV NEXT_PUBLIC_SUPABASE_ANON_KEY=$NEXT_PUBLIC_SUPABASE_ANON_KEY
 
+# ZNLY-656: never build a site whose Services menu cannot load.
+RUN test -n "$NEXT_PUBLIC_SUPABASE_URL" || { echo 'NEXT_PUBLIC_SUPABASE_URL is empty' >&2; exit 1; }; \
+    test -n "$NEXT_PUBLIC_SUPABASE_ANON_KEY" || { echo 'NEXT_PUBLIC_SUPABASE_ANON_KEY is empty' >&2; exit 1; }
+
 RUN npm run build
 
 # Stage 2: Serve with Nginx
