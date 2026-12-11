@@ -36,12 +36,22 @@ jobs:
     steps:
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1
+        # ZNLY-656: the live image is built on the VPS by `docker compose up --build`.
+        # Pass the Supabase build args from GitHub secrets so GitHub is the single
+        # source; compose prefers the shell env over the VPS .env.
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
         with:
+          envs: NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           script: |
             DIR="/home/zunkireelabs/devprojects/websiteprojects/nuad-thai-web"
+            # Refuse to build with empty Supabase settings (the Services menu would break).
+            : "${NEXT_PUBLIC_SUPABASE_URL:?NEXT_PUBLIC_SUPABASE_URL is empty}"
+            : "${NEXT_PUBLIC_SUPABASE_ANON_KEY:?NEXT_PUBLIC_SUPABASE_ANON_KEY is empty}"
 
             # First-push bootstrap: create directory and clone if missing
             if [ ! -d "$DIR" ]; then
